@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discover Barcelona — Favorite City Info</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- jQuery (for simple interactivity) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    /* --- Custom styles (keeps everything in one file for easy copy/paste) --- */
+    :root{--accent:#d6336c}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    .hero{
+      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1543349685-8f6f4b0b0f23?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color:white;padding:5rem 1rem;
+    }
+    .badge-accent{background:var(--accent);}
+    .card-img-top{height:200px;object-fit:cover}
+    .restaurant-rating{font-weight:700}
+    footer{background:#f8f9fa;padding:1.5rem 0}
+    @media (max-width:576px){ .hero{padding:3rem 1rem} }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Discover Barcelona</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#intro">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#attractions">Attractions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#restaurants">Restaurants</a></li>
+        <li class="nav-item"><a class="nav-link" href="#things-to-do">Things to Do</a></li>
+        <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO / INTRO -->
+<section id="intro" class="hero text-center">
+  <div class="container">
+    <h1 class="display-5">Barcelona</h1>
+    <p class="lead">A vibrant Mediterranean city famous for its architecture, beaches, and world-class food. Population ~1.6M • Language: Catalan & Spanish • Currency: Euro (€)</p>
+    <p>
+      <span class="badge text-light me-2 badge-accent">Top: La Sagrada Familia</span>
+      <span class="badge bg-dark">Best season: May–June & September</span>
+    </p>
+    <a class="btn btn-outline-light btn-lg" href="#attractions">Explore Attractions</a>
+  </div>
+</section>
+
+<div class="container my-5">
+  <div class="row g-4">
+    <main class="col-lg-8">
+
+      <!-- ATTRACTIONS -->
+      <section id="attractions">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2>Top Attractions</h2>
+          <div>
+            <button class="btn btn-sm btn-outline-secondary me-2" id="toggleImages">Toggle Images</button>
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-3" id="attractionCards">
+          <!-- Card 1 -->
+          <div class="col">
+            <div class="card h-100">
+              <img src="https://images.unsplash.com/photo-1543968996-d0b9a2b7b5b3?auto=format&fit=crop&w=1200&q=80" class="card-img-top" alt="Sagrada Familia">
+              <div class="card-body">
+                <h5 class="card-title">La Sagrada Família</h5>
+                <p class="card-text">Antoni Gaudí's unfinished basilica — a UNESCO World Heritage site with stunning facades and interior columns that resemble trees.</p>
+                <p class="mb-0"><small class="text-muted">Location: Eixample • Good for: architecture & photography</small></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col">
+            <div class="card h-100">
+              <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=80" class="card-img-top" alt="Park Guell">
+              <div class="card-body">
+                <h5 class="card-title">Park Güell</h5>
+                <p class="card-text">Whimsical park by Gaudí with mosaics, colorful benches, and panoramic views over the city.</p>
+                <p class="mb-0"><small class="text-muted">Location: Carmel Hill • Good for: families & sunset views</small></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col">
+            <div class="card h-100">
+              <img src="https://images.unsplash.com/photo-1505765053702-3f6f3f2b8a3a?auto=format&fit=crop&w=1200&q=80" class="card-img-top" alt="Barceloneta Beach">
+              <div class="card-body">
+                <h5 class="card-title">Barceloneta & Beaches</h5>
+                <p class="card-text">Sandy city beaches for sunbathing, seafood, and evening strolls along the promenade.</p>
+                <p class="mb-0"><small class="text-muted">Location: Waterfront • Good for: beach days & seafood</small></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="col">
+            <div class="card h-100">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" class="card-img-top" alt="Gothic Quarter">
+              <div class="card-body">
+                <h5 class="card-title">Gothic Quarter (Barri Gòtic)</h5>
+                <p class="card-text">Narrow medieval streets packed with boutiques, cafés, small squares, and historical buildings.</p>
+                <p class="mb-0"><small class="text-muted">Location: Old City • Good for: walking tours & nightlife</small></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MAP -->
+        <div class="mt-4">
+          <h5>Map</h5>
+          <!-- Replace the src with your Google Maps embed if you have API key -->
+          <div class="ratio ratio-16x9">
+            <iframe src="https://www.google.com/maps?q=Barcelona&output=embed" style="border:0;" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- THINGS TO DO -->
+      <section id="things-to-do" class="mt-5">
+        <h2>Things to Do</h2>
+        <ul class="list-group list-group-flush mt-3">
+          <li class="list-group-item">Walk along Las Ramblas — lively street with performers and kiosks.</li>
+          <li class="list-group-item">Take a Gaudí architecture tour (Sagrada Família, Casa Batlló, Casa Milà).</li>
+          <li class="list-group-item">Visit the Picasso Museum and MACBA for contemporary art.</li>
+          <li class="list-group-item">Enjoy tapas hopping in El Born and Gràcia neighborhoods.</li>
+          <li class="list-group-item">Take a cable car up Montjuïc for museums & castle views.</li>
+        </ul>
+      </section>
+
+      <!-- LOCAL EVENTS -->
+      <section id="events" class="mt-5">
+        <h2>Local Events</h2>
+        <div class="accordion mt-3" id="eventsAcc">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">La Mercè (September)</button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#eventsAcc">
+              <div class="accordion-body">Barcelona's largest annual festival with parades, concerts, fireworks, and the famous human towers (castells).</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">Primavera Sound (late May/June)</button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#eventsAcc">
+              <div class="accordion-body">One of Europe's biggest music festivals featuring indie, pop, and electronic artists across many stages.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">Sant Jordi Day (April 23)</button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#eventsAcc">
+              <div class="accordion-body">A Catalan Valentine's Day where people exchange books and roses. Streets fill with bookstalls and florists.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR: Restaurants & Contact -->
+    <aside class="col-lg-4">
+
+      <!-- RESTAURANTS -->
+      <section id="restaurants">
+        <h3>Top Restaurants & Cafés</h3>
+        <div class="mt-2 mb-3">
+          <input id="searchRestaurant" class="form-control form-control-sm" placeholder="Search restaurants (tap 'Paella', 'Tapas', etc.)">
+        </div>
+
+        <div class="list-group" id="restaurantList">
+          <!-- Restaurant item template (simple list) -->
+          <a href="#" class="list-group-item list-group-item-action" data-cuisine="Seafood" data-rating="4.6">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">Can Majó — Barceloneta</h5>
+              <small class="restaurant-rating">4.6</small>
+            </div>
+            <p class="mb-1">Cuisine: Seafood • Known for: paella & fresh catch</p>
+            <small class="text-muted">Address: Carrer de l'Almirall Aixada, 23</small>
+          </a>
+
+          <a href="#" class="list-group-item list-group-item-action" data-cuisine="Tapas" data-rating="4.5">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">El Xampanyet — El Born</h5>
+              <small class="restaurant-rating">4.5</small>
+            </div>
+            <p class="mb-1">Cuisine: Tapas • Known for: cava and classic tapas</p>
+            <small class="text-muted">Address: Carrer de Montcada, 22</small>
+          </a>
+
+          <a href="#" class="list-group-item list-group-item-action" data-cuisine="Catalan" data-rating="4.4">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">Casa Bonay (Rooftop) — Eixample</h5>
+              <small class="restaurant-rating">4.4</small>
+            </div>
+            <p class="mb-1">Cuisine: Catalan / Modern • Known for: rooftop bar & brunch</p>
+            <small class="text-muted">Address: Gran Via de les Corts Catalanes, 700</small>
+          </a>
+
+          <a href="#" class="list-group-item list-group-item-action" data-cuisine="Modern" data-rating="4.7">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">Disfrutar</h5>
+              <small class="restaurant-rating">4.7</small>
+            </div>
+            <p class="mb-1">Cuisine: Modern / Tasting Menu • Known for: creative tasting menus (reservations required)</p>
+            <small class="text-muted">Address: Carrer de Villarroel, 163</small>
+          </a>
+        </div>
+
+        <div class="mt-3 d-grid">
+          <button id="filterTop" class="btn btn-sm btn-outline-primary">Show 4.5+ Rated</button>
+          <button id="clearFilter" class="btn btn-sm btn-outline-secondary mt-2">Clear Filter</button>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="mt-5">
+        <h3>Contact & Tours</h3>
+        <p class="mb-1">For tours and hotel bookings:</p>
+        <ul class="list-unstyled">
+          <li><strong>Barcelona Tours Co.</strong><br>Phone: +34 93 000 0000<br>Email: tours@barcelonatours.example</li>
+          <li class="mt-3"><strong>Hotel Booking</strong><br>Phone: +34 93 111 1111<br>Email: stay@hotels.example</li>
+        </ul>
+
+        <h6 class="mt-3">Quick message</h6>
+        <form id="contactForm">
+          <div class="mb-2">
+            <input type="text" class="form-control form-control-sm" id="name" placeholder="Your name" required>
+          </div>
+          <div class="mb-2">
+            <input type="email" class="form-control form-control-sm" id="email" placeholder="Email" required>
+          </div>
+          <div class="mb-2">
+            <textarea class="form-control form-control-sm" id="message" rows="3" placeholder="Message (e.g. tour inquiry)"></textarea>
+          </div>
+          <div class="d-grid">
+            <button class="btn btn-sm btn-primary" type="submit">Send</button>
+          </div>
+          <div id="contactAlert" class="mt-2" style="display:none"></div>
+        </form>
+      </section>
+
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="container text-center">
+    <small>Built with HTML, CSS, JavaScript, Bootstrap & jQuery.</small>
+  </div>
+</footer>
+
+<!-- --- JavaScript: small interactive behaviors using jQuery --- -->
+<script>
+$(function(){
+  // Toggle attraction images to demonstrate simple interactivity
+  $('#toggleImages').on('click', function(){
+    $('#attractionCards img').each(function(){
+      let $img = $(this);
+      if($img.css('opacity') == '0') {
+        $img.css('opacity','1');
+      } else {
+        $img.css('opacity','0');
+      }
+    });
+  });
+
+  // Restaurant search (basic text match against name and cuisine)
+  $('#searchRestaurant').on('input', function(){
+    const q = $(this).val().toLowerCase();
+    $('#restaurantList a').each(function(){
+      const cuisine = $(this).data('cuisine').toLowerCase();
+      const text = $(this).text().toLowerCase();
+      $(this).toggle( !q || text.indexOf(q) !== -1 || cuisine.indexOf(q) !== -1 );
+    });
+  });
+
+  // Filter top-rated
+  $('#filterTop').on('click', function(){
+    $('#restaurantList a').each(function(){
+      const rating = parseFloat($(this).data('rating'));
+      $(this).toggle(rating >= 4.5);
+    });
+  });
+  $('#clearFilter').on('click', function(){ $('#restaurantList a').show(); $('#searchRestaurant').val(''); });
+
+  // Contact form (demo only — no server). Shows a success message and clears form.
+  $('#contactForm').on('submit', function(e){
+    e.preventDefault();
+    const name = $('#name').val();
+    $('#contactAlert').removeClass().addClass('alert alert-success').text('Thanks, ' + (name || 'friend') + '! Your message was sent (demo).').show();
+    $(this).trigger('reset');
+    setTimeout(()=>$('#contactAlert').fadeOut(), 3500);
+  });
+
+  // Small accessibility: collapse mobile navbar after click
+  $('.navbar-nav a').on('click', function(){ $('.navbar-collapse').collapse('hide'); });
+});
+</script>
+
+</body>
+</html>
